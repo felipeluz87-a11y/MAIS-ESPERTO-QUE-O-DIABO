@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mais Esperto que o Diabo — Capítulo 1</title>
+<style>
+:root {
+  --bg: #0d0a0a;
+  --bg2: #130f0f;
+  --gold: #c9a84c;
+  --gold2: #f0d080;
+  --red: #8b1a1a;
+  --red2: #b22222;
+  --cream: #f5ead8;
+  --cream2: #e8d5b7;
+  --text: #e8d5b7;
+  --muted: #9a8a72;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 17px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+.hero {
+  background: radial-gradient(ellipse at 50% 0%, #2a1010 0%, #0d0a0a 70%);
+  border-bottom: 1px solid #3a2a1a;
+  padding: 50px 24px 40px;
+  text-align: center;
+}
+.hero-eyebrow {
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-size: 12px;
+  margin-bottom: 14px;
+  font-style: normal;
+}
+.hero h1 {
+  font-size: clamp(28px, 5vw, 52px);
+  font-weight: bold;
+  color: var(--cream);
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+.hero h1 span { color: var(--gold); font-style: italic; }
+.hero-sub {
+  font-style: italic;
+  font-size: clamp(15px, 2.5vw, 20px);
+  color: var(--gold2);
+  margin-top: 4px;
+  opacity: 0.9;
+}
+.hero-desc {
+  max-width: 500px;
+  margin: 20px auto 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 260px;
+  margin: 28px auto 0;
+}
+.divider-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+
+/* TABS */
+.nav-tabs {
+  display: flex;
+  background: #100c0c;
+  border-bottom: 2px solid #2a1a0a;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.tab-btn {
+  padding: 15px 20px;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  color: var(--muted);
+  font-family: Georgia, serif;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s;
+  letter-spacing: 0.05em;
+}
+.tab-btn:hover { color: var(--cream2); }
+.tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); background: rgba(201,168,76,0.06); }
+
+/* CONTENT PANELS */
+.panel { display: none; max-width: 800px; margin: 0 auto; padding: 36px 20px; }
+.panel.active { display: block; }
+
+.section-title {
+  font-size: 26px;
+  font-weight: bold;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+.section-title span { color: var(--gold); font-style: italic; }
+.section-lead {
+  color: var(--muted);
+  font-size: 15px;
+  margin-bottom: 28px;
+  border-left: 3px solid var(--red);
+  padding-left: 14px;
+  line-height: 1.6;
+}
+
+/* CARDS */
+.card-grid { display: grid; gap: 14px; }
+.card-grid.cols2 { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.card {
+  background: var(--bg2);
+  border: 1px solid #2a1a0a;
+  border-radius: 6px;
+  padding: 22px;
+  transition: border-color 0.2s;
+}
+.card:hover { border-color: #5a3a1a; }
+.card-icon { font-size: 26px; margin-bottom: 8px; }
+.card-title { font-size: 16px; font-weight: bold; color: var(--gold); margin-bottom: 8px; }
+.card-body { color: var(--cream2); font-size: 15px; line-height: 1.65; }
+.card.highlight {
+  border-color: var(--red);
+  background: linear-gradient(135deg, #1a0a0a, #130f0f);
+}
+.card.highlight .card-title { color: var(--gold2); }
+
+/* QUOTE */
+.quote-box {
+  background: linear-gradient(135deg, #1a0f08, #100c0c);
+  border-left: 4px solid var(--gold);
+  border-radius: 0 6px 6px 0;
+  padding: 22px 26px;
+  margin: 24px 0;
+  font-style: italic;
+  font-size: 17px;
+  color: var(--cream2);
+  line-height: 1.75;
+}
+.quote-box cite {
+  display: block;
+  margin-top: 10px;
+  font-style: normal;
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+
+/* TIMELINE */
+.timeline { position: relative; padding-left: 30px; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--gold), var(--red), transparent);
+}
+.timeline-item { position: relative; margin-bottom: 26px; }
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -25px; top: 5px;
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 6px var(--gold);
+}
+.timeline-label {
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--gold);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.timeline-text { color: var(--cream2); font-size: 15px; }
+
+/* KEYWORDS */
+.kw-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px; }
+.kw-tag {
+  background: #1a0f08;
+  border: 1px solid #4a2a0a;
+  color: var(--gold2);
+  padding: 5px 13px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+/* MIND MAP SVG */
+.mindmap-wrap { width: 100%; overflow-x: auto; padding: 10px 0 20px; }
+svg.mindmap { display: block; margin: 0 auto; }
+
+/* QUIZ */
+.quiz-item {
+  background: var(--bg2);
+  border: 1px solid #2a1a0a;
+  border-radius: 8px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+.quiz-q { font-size: 16px; color: var(--cream); margin-bottom: 14px; font-weight: bold; }
+.quiz-options { display: flex; flex-direction: column; gap: 8px; }
+.quiz-opt {
+  background: #1a1210;
+  border: 1px solid #3a2a1a;
+  border-radius: 5px;
+  padding: 10px 15px;
+  cursor: pointer;
+  color: var(--cream2);
+  font-family: Georgia, serif;
+  font-size: 15px;
+  text-align: left;
+  transition: border-color 0.2s, color 0.2s;
+}
+.quiz-opt:hover { border-color: var(--gold); color: var(--cream); }
+.quiz-opt.correct { background: #0a2010; border-color: #2a8a4a; color: #7ae0a0; }
+.quiz-opt.wrong { background: #200a0a; border-color: #8a2a2a; color: #e07070; }
+.quiz-feedback {
+  margin-top: 12px;
+  padding: 11px 15px;
+  border-radius: 5px;
+  font-size: 14px;
+  display: none;
+}
+.quiz-feedback.show { display: block; }
+.quiz-feedback.ok { background: #0a2010; color: #7ae0a0; border-left: 3px solid #2a8a4a; }
+.quiz-feedback.fail { background: #200a0a; color: #e07070; border-left: 3px solid #8a2a2a; }
+.quiz-score {
+  display: none;
+  text-align: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #1a0f08, #100c0c);
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  margin-top: 20px;
+}
+.quiz-score.show { display: block; }
+.quiz-score h3 { font-size: 20px; color: var(--gold); margin-bottom: 8px; }
+.quiz-score p { color: var(--cream2); font-size: 15px; }
+#btn-check-quiz {
+  background: linear-gradient(135deg, var(--red), var(--red2));
+  color: var(--cream);
+  border: none;
+  padding: 13px 30px;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  display: block;
+  margin: 22px auto 0;
+  letter-spacing: 0.05em;
+}
+#btn-check-quiz:hover { opacity: 0.85; }
+
+@media (max-width: 500px) {
+  .tab-btn { padding: 13px 14px; font-size: 12px; }
+  .panel { padding: 24px 14px; }
+  .card-grid.cols2 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">Napoleon Hill · Estudo Guiado</div>
+  <h1>Mais Esperto que <span>o Diabo</span></h1>
+  <div class="hero-sub">Capítulo 1 — O Autor faz a mais estranha descoberta de sua vida</div>
+  <p class="hero-desc">Material completo de revisão, mapa mental e quiz para fixar os conceitos do primeiro capítulo.</p>
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span style="color:var(--gold);font-size:10px;">◆</span>
+    <div class="divider-line"></div>
+  </div>
+</div>
+
+<nav class="nav-tabs" role="tablist">
+  <button class="tab-btn active" onclick="showPanel('resumo',this)" role="tab">📖 Resumo</button>
+  <button class="tab-btn" onclick="showPanel('mapa',this)" role="tab">🗺️ Mapa Mental</button>
+  <button class="tab-btn" onclick="showPanel('conceitos',this)" role="tab">💡 Conceitos-Chave</button>
+  <button class="tab-btn" onclick="showPanel('reflexao',this)" role="tab">🔥 Reflexão</button>
+  <button class="tab-btn" onclick="showPanel('quiz',this)" role="tab">✏️ Quiz</button>
+</nav>
+
+<!-- RESUMO -->
+<div id="panel-resumo" class="panel active">
+  <div class="section-title">Capítulo 1 — <span>Resumo Narrativo</span></div>
+  <p class="section-lead">O ponto de partida: Hill enfrenta a maior crise de sua vida e, ao sair dela, descobre a chave para compreender o "Diabo" que controla a maioria dos seres humanos.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-label">O Contexto (1908–1929)</div>
+      <div class="timeline-text">Após anos de trabalho com Andrew Carnegie, Hill dedica décadas pesquisando os princípios do sucesso. Entrevista líderes como Ford, Edison e Roosevelt, construindo uma filosofia de vida.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-label">A Grande Crise (1929)</div>
+      <div class="timeline-text">A Grande Depressão destrói financeiramente Hill. Ele perde tudo — dinheiro, negócios, reputação. Entra num período de medo paralisante e autossabotagem. O ponto mais baixo de sua vida.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-label">A Virada Interior</div>
+      <div class="timeline-text">Hill percebe que seus fracassos não vieram de fatores externos, mas de um <strong style="color:var(--gold)">inimigo interno</strong>: o hábito da deriva (drifting), o medo e a falta de propósito. Ele chama essa força de "o Diabo".</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-label">A Descoberta</div>
+      <div class="timeline-text">Hill formula a hipótese central do livro: existe uma força — o Diabo — que mantém 98% das pessoas presas por meio da <strong style="color:var(--gold)">procrastinação, indecisão, dúvida e medo</strong>. Apenas 2% escapam.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-label">O Manuscrito (1938)</div>
+      <div class="timeline-text">Hill escreve o livro, mas sua esposa o convence a não publicar — o conteúdo era considerado controverso demais para a época. Fica guardado por mais de 70 anos.</div>
+    </div>
+  </div>
+
+  <div class="quote-box">
+    "A maior fraqueza de todos os seres humanos é a familiaridade com a palavra impossível."
+    <cite>— Napoleon Hill</cite>
+  </div>
+
+  <div class="card-grid cols2" style="margin-top:20px;">
+    <div class="card highlight">
+      <div class="card-icon">😈</div>
+      <div class="card-title">O "Diabo" de Hill</div>
+      <div class="card-body">Não é uma entidade literal. Hill usa "o Diabo" como metáfora para as forças internas que impedem o ser humano de pensar com clareza: medo, procrastinação, conformismo e influência negativa do ambiente.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚓</div>
+      <div class="card-title">O Conceito de Deriva</div>
+      <div class="card-body">Viver sem propósito definido, sendo levado pelas circunstâncias como um barco sem leme. Para Hill, a deriva é a maior arma do "Diabo" — e afeta a esmagadora maioria das pessoas.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧠</div>
+      <div class="card-title">Os 2% vs. os 98%</div>
+      <div class="card-body">98% são "drifters" — vivem sem propósito, guiados pelo medo e pela opinião alheia. Apenas 2% pensam por si mesmos e controlam seus destinos conscientemente.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔑</div>
+      <div class="card-title">Propósito Definido</div>
+      <div class="card-body">A única proteção contra a deriva é ter um objetivo claro, específico e perseguido com determinação. Sem isso, qualquer conquista é acidental e frágil.</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAPA MENTAL -->
+<div id="panel-mapa" class="panel">
+  <div class="section-title">Mapa <span>Mental</span></div>
+  <p class="section-lead">Visão geral das ideias centrais do Capítulo 1 e suas conexões.</p>
+
+  <div class="mindmap-wrap">
+    <svg class="mindmap" viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:900px;height:auto;">
+      <defs>
+        <filter id="glow"><feGaussianBlur stdDeviation="3" result="cb"/><feMerge><feMergeNode in="cb"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="sg"><feGaussianBlur stdDeviation="6" result="cb"/><feMerge><feMergeNode in="cb"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <rect width="900" height="620" fill="#0d0a0a" rx="10"/>
+
+      <!-- branch lines -->
+      <path d="M450 310 Q310 260 210 185" stroke="#c9a84c" stroke-width="2" fill="none" opacity="0.6"/>
+      <path d="M450 310 Q300 310 195 310" stroke="#8b1a1a" stroke-width="2" fill="none" opacity="0.6"/>
+      <path d="M450 310 Q310 360 215 435" stroke="#c9a84c" stroke-width="2" fill="none" opacity="0.6"/>
+      <path d="M450 310 Q590 260 690 185" stroke="#c9a84c" stroke-width="2" fill="none" opacity="0.6"/>
+      <path d="M450 310 Q600 310 705 310" stroke="#c9a84c" stroke-width="2" fill="none" opacity="0.6"/>
+      <path d="M450 310 Q590 360 685 435" stroke="#8b1a1a" stroke-width="2" fill="none" opacity="0.6"/>
+
+      <!-- sub lines -->
+      <line x1="210" y1="185" x2="140" y2="130" stroke="#c9a84c" stroke-width="1.2" opacity="0.4"/>
+      <line x1="210" y1="185" x2="128" y2="188" stroke="#c9a84c" stroke-width="1.2" opacity="0.4"/>
+      <line x1="195" y1="310" x2="115" y2="280" stroke="#8b1a1a" stroke-width="1.2" opacity="0.4"/>
+      <line x1="195" y1="310" x2="115" y2="340" stroke="#8b1a1a" stroke-width="1.2" opacity="0.4"/>
+      <line x1="215" y1="435" x2="135" y2="402" stroke="#c9a84c" stroke-width="1.2" opacity="0.4"/>
+      <line x1="215" y1="435" x2="132" y2="462" stroke="#c9a84c" stroke-width="1.2" opacity="0.4"/>
+      <line x1="690" y1="185" x2="760" y2="130" stroke="#c9a84c" stroke-width="1.2" opacity="0.4"/>
+      <line x1="690" y1="185" x2="770" y2="188" stroke="#c9a84c" stroke-width="1.2" opacity="0.4"/>
+      <line x1="705" y1="310" x2="780" y2="280" stroke="#c9a84c" stroke-width="1.2" opacity="0.4"/>
+      <line x1="705" y1="310" x2="783" y2="342" stroke="#c9a84c" stroke-width="1.2" opacity="0.4"/>
+      <line x1="685" y1="435" x2="758" y2="402" stroke="#8b1a1a" stroke-width="1.2" opacity="0.4"/>
+      <line x1="685" y1="435" x2="758" y2="462" stroke="#8b1a1a" stroke-width="1.2" opacity="0.4"/>
+
+      <!-- CENTER -->
+      <ellipse cx="450" cy="310" rx="82" ry="46" fill="#1a0a0a" stroke="#c9a84c" stroke-width="2.5" filter="url(#sg)"/>
+      <text x="450" y="303" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#f0d080">CAPÍTULO 1</text>
+      <text x="450" y="323" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#c9a84c" font-style="italic">A Grande Descoberta</text>
+
+      <!-- DERIVA -->
+      <ellipse cx="210" cy="185" rx="63" ry="32" fill="#1a0f08" stroke="#c9a84c" stroke-width="1.8" filter="url(#glow)"/>
+      <text x="210" y="181" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#f0d080">A DERIVA</text>
+      <text x="210" y="197" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#c9a84c">"Drifting"</text>
+      <rect x="58" y="106" width="84" height="26" rx="5" fill="#130f0f" stroke="#3a2a1a"/>
+      <text x="100" y="123" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#e8d5b7">Sem leme/direção</text>
+      <rect x="26" y="174" width="92" height="26" rx="5" fill="#130f0f" stroke="#3a2a1a"/>
+      <text x="72" y="191" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#e8d5b7">Conduzido pelo acaso</text>
+
+      <!-- MEDO -->
+      <ellipse cx="195" cy="310" rx="58" ry="30" fill="#1a0808" stroke="#8b1a1a" stroke-width="1.8" filter="url(#glow)"/>
+      <text x="195" y="306" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#f0d080">O MEDO</text>
+      <text x="195" y="322" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#b22222">Paralisante</text>
+      <rect x="17" y="264" width="102" height="26" rx="5" fill="#130f0f" stroke="#3a1a1a"/>
+      <text x="68" y="281" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#e8d5b7">Medo do fracasso</text>
+      <rect x="17" y="326" width="102" height="26" rx="5" fill="#130f0f" stroke="#3a1a1a"/>
+      <text x="68" y="343" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#e8d5b7">Medo do julgamento</text>
+
+      <!-- CRISE -->
+      <ellipse cx="215" cy="435" rx="63" ry="32" fill="#1a0f08" stroke="#c9a84c" stroke-width="1.8" filter="url(#glow)"/>
+      <text x="215" y="431" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#f0d080">A CRISE</text>
+      <text x="215" y="447" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#c9a84c">Depressão 1929</text>
+      <rect x="26" y="381" width="112" height="26" rx="5" fill="#130f0f" stroke="#3a2a1a"/>
+      <text x="82" y="398" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#e8d5b7">Hill perde tudo</text>
+      <rect x="24" y="447" width="112" height="26" rx="5" fill="#130f0f" stroke="#3a2a1a"/>
+      <text x="80" y="464" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#e8d5b7">Ponto de virada</text>
+
+      <!-- 2% vs 98% -->
+      <ellipse cx="690" cy="185" rx="67" ry="32" fill="#1a0f08" stroke="#c9a84c" stroke-width="1.8" filter="url(#glow)"/>
+      <text x="690" y="181" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="bold" fill="#f0d080">2% vs 98%</text>
+      <text x="690" y="197" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#c9a84c">Pensadores livres</text>
+      <rect x="758" y="106" width="110" height="26" rx="5" fill="#130f0f" stroke="#3a2a1a"/>
+      <text x="813" y="123" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#e8d5b7">2%: pensam por si</text>
+      <rect x="768" y="174" width="110" height="26" rx="5" fill="#130f0f" stroke="#3a2a1a"/>
+      <text x="823" y="191" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#e8d5b7">98%: drifters</text>
+
+      <!-- PROPÓSITO -->
+      <ellipse cx="705" cy="310" rx="67" ry="32" fill="#1a0f08" stroke="#c9a84c" stroke-width="1.8" filter="url(#glow)"/>
+      <text x="705" y="306" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="bold" fill="#f0d080">PROPÓSITO</text>
+      <text x="705" y="322" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#c9a84c">Definido</text>
+      <rect x="780" y="264" width="110" height="26" rx="5" fill="#130f0f" stroke="#3a2a1a"/>
+      <text x="835" y="281" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#e8d5b7">Objetivo claro</text>
+      <rect x="781" y="328" width="110" height="26" rx="5" fill="#130f0f" stroke="#3a2a1a"/>
+      <text x="836" y="345" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#e8d5b7">Proteção vs deriva</text>
+
+      <!-- O DIABO -->
+      <ellipse cx="685" cy="435" rx="67" ry="32" fill="#1a0808" stroke="#8b1a1a" stroke-width="1.8" filter="url(#glow)"/>
+      <text x="685" y="431" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="bold" fill="#f0d080">O "DIABO"</text>
+      <text x="685" y="447" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#b22222">Metáfora interna</text>
+      <rect x="756" y="381" width="112" height="26" rx="5" fill="#130f0f" stroke="#3a1a1a"/>
+      <text x="812" y="398" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#e8d5b7">Procrastinação</text>
+      <rect x="756" y="447" width="112" height="26" rx="5" fill="#130f0f" stroke="#3a1a1a"/>
+      <text x="812" y="464" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#e8d5b7">Conformismo</text>
+
+      <text x="450" y="605" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#5a4a32" font-style="italic">Napoleon Hill · Mais Esperto que o Diabo</text>
+    </svg>
+  </div>
+  <div class="quote-box">
+    O mapa mostra as 6 grandes ideias do capítulo. No centro: a descoberta. Nos galhos: as forças que separam os 2% — que vencem — dos 98% — que derivam.
+  </div>
+</div>
+
+<!-- CONCEITOS -->
+<div id="panel-conceitos" class="panel">
+  <div class="section-title">Conceitos-<span>Chave</span></div>
+  <p class="section-lead">Os termos e ideias fundamentais que Hill introduz no Capítulo 1 e que permeiam todo o livro.</p>
+  <div class="kw-grid">
+    <span class="kw-tag">Drifting</span>
+    <span class="kw-tag">Propósito Definido</span>
+    <span class="kw-tag">Os 2%</span>
+    <span class="kw-tag">Pensamento Independente</span>
+    <span class="kw-tag">Hipnose do Medo</span>
+    <span class="kw-tag">Influência do Ambiente</span>
+    <span class="kw-tag">Autossabotagem</span>
+    <span class="kw-tag">Virada Interior</span>
+  </div>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">⚓</div>
+      <div class="card-title">Drifting — A Deriva</div>
+      <div class="card-body">Estado de existência sem propósito, onde a pessoa se deixa levar pelas circunstâncias, pela opinião alheia e pelas condições externas. É a principal ferramenta do "Diabo". O drifter não toma decisões — é decidido pela vida.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎯</div>
+      <div class="card-title">Propósito Definitivo</div>
+      <div class="card-body">Ter um objetivo de vida claro, específico e ao qual a pessoa se compromete integralmente. É a força que separa os 2% dos 98%. Sem propósito, toda conquista é acidental. Com propósito, até a adversidade vira combustível.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">👁️</div>
+      <div class="card-title">Pensamento Independente</div>
+      <div class="card-body">A capacidade de formar opiniões e tomar decisões a partir do próprio raciocínio, sem ser controlado pela mídia, grupos sociais, medos coletivos ou tradições sem questionamento. Os 2% fazem isso.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">😰</div>
+      <div class="card-title">Hipnose do Medo</div>
+      <div class="card-body">Hill descreve o medo como uma força quase hipnótica que paralisa a mente e impede a ação. O medo de fracassar, do julgamento e da mudança mantém as pessoas presas em padrões limitantes por toda a vida.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌊</div>
+      <div class="card-title">Influência do Ambiente</div>
+      <div class="card-body">O ambiente — pessoas, mídia, cultura — molda o pensamento sem que percebamos. Hill vivenciou isso: mesmo ensinando princípios de sucesso, foi arrastado pelas circunstâncias da Depressão por não estar imune à deriva.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔄</div>
+      <div class="card-title">Autossabotagem</div>
+      <div class="card-body">Hill percebe que seus maiores fracassos foram causados por ele mesmo — através da indecisão, da procrastinação e do medo de agir. Reconhecer o inimigo interno é o primeiro passo para derrotá-lo.</div>
+    </div>
+  </div>
+</div>
+
+<!-- REFLEXÃO -->
+<div id="panel-reflexao" class="panel">
+  <div class="section-title">Questões de <span>Reflexão</span></div>
+  <p class="section-lead">Perguntas para aprofundar a aplicação pessoal do que Hill ensina neste capítulo.</p>
+  <div class="card-grid">
+    <div class="card highlight">
+      <div class="card-icon">🪞</div>
+      <div class="card-title">Você é um "drifter"?</div>
+      <div class="card-body">Pense na sua rotina atual. Suas decisões diárias — carreira, finanças, relacionamentos — são guiadas por um propósito claro ou pela inércia e pela opinião alheia? Em que áreas você está "derivando"?</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">😱</div>
+      <div class="card-title">Qual é o seu maior medo?</div>
+      <div class="card-body">Hill identificou o medo como a principal arma do "Diabo". Que medo específico tem te impedido de tomar uma decisão importante? É o medo do fracasso, do julgamento ou da mudança?</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔥</div>
+      <div class="card-title">Você tem um propósito definido?</div>
+      <div class="card-body">Consegue escrever em uma frase o seu propósito de vida? Ele é claro o suficiente para guiar suas decisões nos próximos 10 anos? Ou ainda é vago e genérico?</div>
+    </div>
+    <div class="card highlight">
+      <div class="card-icon">🧭</div>
+      <div class="card-title">Qual foi sua "Grande Depressão"?</div>
+      <div class="card-body">Hill usou a crise de 1929 como catalisador. Que adversidade você já viveu — ou está vivendo — que pode ser o ponto de virada para uma descoberta pessoal profunda?</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌐</div>
+      <div class="card-title">Quem influencia seu pensamento?</div>
+      <div class="card-body">Pense nas 5 pessoas com quem convive mais e nos conteúdos que consome. Eles te empurram para o pensamento independente ou reforçam padrões limitantes e o conformismo?</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <div class="card-title">Conexão com sua vida financeira</div>
+      <div class="card-body">Você está investindo com propósito claro e definido, ou por impulso e modismo? A deriva financeira é tão perigosa quanto a deriva de vida — e os resultados aparecem só anos depois.</div>
+    </div>
+  </div>
+  <div class="quote-box" style="margin-top:28px;">
+    "A maioria das pessoas está tão ocupada ganhando a vida que esquece de criar uma vida."
+    <cite>— Napoleon Hill</cite>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="panel-quiz" class="panel">
+  <div class="section-title">Quiz de <span>Fixação</span></div>
+  <p class="section-lead">Teste seus conhecimentos sobre o Capítulo 1. Selecione uma resposta por pergunta e clique em Verificar.</p>
+
+  <div class="quiz-item">
+    <div class="quiz-q">1. O que Napoleon Hill chama de "deriva" (drifting)?</div>
+    <div class="quiz-options">
+      <button class="quiz-opt" data-q="1" data-v="a">A) Mudar de emprego com frequência sem planejamento</button>
+      <button class="quiz-opt" data-q="1" data-v="b">B) Viver sem propósito definido, guiado pelas circunstâncias</button>
+      <button class="quiz-opt" data-q="1" data-v="c">C) Acumular dívidas sem controle financeiro</button>
+      <button class="quiz-opt" data-q="1" data-v="d">D) Seguir os conselhos dos outros cegamente</button>
+    </div>
+    <div class="quiz-feedback" id="fb1"></div>
+  </div>
+
+  <div class="quiz-item">
+    <div class="quiz-q">2. Para Hill, quem são os "2%"?</div>
+    <div class="quiz-options">
+      <button class="quiz-opt" data-q="2" data-v="a">A) As pessoas mais ricas do mundo</button>
+      <button class="quiz-opt" data-q="2" data-v="b">B) Pessoas com alto nível de escolaridade</button>
+      <button class="quiz-opt" data-q="2" data-v="c">C) Pessoas que pensam por si mesmas e têm propósito definido</button>
+      <button class="quiz-opt" data-q="2" data-v="d">D) Líderes políticos e empresariais influentes</button>
+    </div>
+    <div class="quiz-feedback" id="fb2"></div>
+  </div>
+
+  <div class="quiz-item">
+    <div class="quiz-q">3. Qual evento precipitou a grande crise pessoal de Hill descrita no Capítulo 1?</div>
+    <div class="quiz-options">
+      <button class="quiz-opt" data-q="3" data-v="a">A) A Primeira Guerra Mundial</button>
+      <button class="quiz-opt" data-q="3" data-v="b">B) A morte de Andrew Carnegie</button>
+      <button class="quiz-opt" data-q="3" data-v="c">C) A Grande Depressão de 1929</button>
+      <button class="quiz-opt" data-q="3" data-v="d">D) Uma falência por má gestão</button>
+    </div>
+    <div class="quiz-feedback" id="fb3"></div>
+  </div>
+
+  <div class="quiz-item">
+    <div class="quiz-q">4. O "Diabo" no livro de Hill representa, fundamentalmente:</div>
+    <div class="quiz-options">
+      <button class="quiz-opt" data-q="4" data-v="a">A) Uma entidade espiritual real que persegue os humanos</button>
+      <button class="quiz-opt" data-q="4" data-v="b">B) As forças internas (medo, indecisão, procrastinação) que bloqueiam o potencial humano</button>
+      <button class="quiz-opt" data-q="4" data-v="c">C) A concorrência desleal no mundo dos negócios</button>
+      <button class="quiz-opt" data-q="4" data-v="d">D) O governo e o sistema econômico</button>
+    </div>
+    <div class="quiz-feedback" id="fb4"></div>
+  </div>
+
+  <div class="quiz-item">
+    <div class="quiz-q">5. Por que o livro ficou guardado por mais de 70 anos?</div>
+    <div class="quiz-options">
+      <button class="quiz-opt" data-q="5" data-v="a">A) Hill não terminou de escrever o manuscrito</button>
+      <button class="quiz-opt" data-q="5" data-v="b">B) Nenhuma editora quis publicar o conteúdo</button>
+      <button class="quiz-opt" data-q="5" data-v="c">C) Sua esposa o convenceu de que o material era controverso demais para a época</button>
+      <button class="quiz-opt" data-q="5" data-v="d">D) Hill foi processado por difamação religiosa</button>
+    </div>
+    <div class="quiz-feedback" id="fb5"></div>
+  </div>
+
+  <button id="btn-check-quiz">Verificar Respostas</button>
+  <div class="quiz-score" id="quiz-score">
+    <h3 id="score-title"></h3>
+    <p id="score-text"></p>
+  </div>
+</div>
+
+<script>
+// TAB SWITCHING
+function showPanel(id, btn) {
+  var panels = document.querySelectorAll('.panel');
+  for (var i = 0; i < panels.length; i++) panels[i].classList.remove('active');
+  var btns = document.querySelectorAll('.tab-btn');
+  for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// QUIZ
+var answers = { '1':'b', '2':'c', '3':'c', '4':'b', '5':'c' };
+var feedbacks = {
+  '1': {
+    ok: "Correto! Deriva é viver sem direção definida, sendo conduzido pela vida em vez de guiar o próprio destino.",
+    fail: "Incorreto. Hill define deriva como viver sem propósito claro — ser conduzido pelas circunstâncias, não por escolhas conscientes."
+  },
+  '2': {
+    ok: "Correto! Os 2% pensam de forma independente e têm propósito definido orientando suas vidas.",
+    fail: "Incorreto. Riqueza e escolaridade não definem os 2%. O critério de Hill é pensamento independente e propósito definido."
+  },
+  '3': {
+    ok: "Correto! A Grande Depressão de 1929 destruiu Hill financeiramente e o forçou a enfrentar seus próprios limites internos.",
+    fail: "Incorreto. Foi a Grande Depressão de 1929 que precipitou a crise pessoal de Hill descrita no capítulo."
+  },
+  '4': {
+    ok: "Correto! O 'Diabo' é uma metáfora para as forças internas que sabotam o potencial humano.",
+    fail: "Incorreto. Hill usa 'o Diabo' como metáfora — representa o medo, procrastinação e indecisão que bloqueiam as pessoas."
+  },
+  '5': {
+    ok: "Correto! A esposa de Hill o convenceu a guardar o manuscrito por considerá-lo controverso demais para 1938.",
+    fail: "Incorreto. Foi a esposa de Hill quem o convenceu a não publicar — o conteúdo era considerado polêmico para a época."
+  }
+};
+
+var selected = {};
+
+document.querySelectorAll('.quiz-opt').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var q = this.getAttribute('data-q');
+    var v = this.getAttribute('data-v');
+    var siblings = document.querySelectorAll('[data-q="' + q + '"]');
+    siblings.forEach(function(s) { s.classList.remove('selected-opt'); });
+    this.classList.add('selected-opt');
+    selected[q] = v;
+  });
+});
+
+document.getElementById('btn-check-quiz').addEventListener('click', function() {
+  var score = 0;
+  for (var q in answers) {
+    var correct = answers[q];
+    var pick = selected[q];
+    var fb = document.getElementById('fb' + q);
+    var opts = document.querySelectorAll('[data-q="' + q + '"]');
+
+    opts.forEach(function(o) {
+      var v = o.getAttribute('data-v');
+      if (v === correct) o.classList.add('correct');
+      if (pick && v === pick && pick !== correct) o.classList.add('wrong');
+    });
+
+    if (pick === correct) {
+      score++;
+      fb.className = 'quiz-feedback ok show';
+      fb.textContent = '✓ ' + feedbacks[q].ok;
+    } else if (pick) {
+      fb.className = 'quiz-feedback fail show';
+      fb.textContent = '✗ ' + feedbacks[q].fail;
+    } else {
+      fb.className = 'quiz-feedback fail show';
+      fb.textContent = '⚠ Você não selecionou uma resposta.';
+    }
+  }
+
+  var pct = Math.round((score / 5) * 100);
+  document.getElementById('score-title').textContent = score + '/5 acertos — ' + pct + '%';
+  if (pct === 100) {
+    document.getElementById('score-text').textContent = '🏆 Excelente! Você dominou o Capítulo 1. Está pronto para o próximo.';
+  } else if (pct >= 60) {
+    document.getElementById('score-text').textContent = '👍 Bom resultado! Revise os conceitos em que errou e releia esses trechos.';
+  } else {
+    document.getElementById('score-text').textContent = '📖 Vale reler o capítulo. Revise o Resumo e os Conceitos-Chave antes de tentar novamente.';
+  }
+  document.getElementById('quiz-score').classList.add('show');
+  this.style.display = 'none';
+});
+</script>
+
+</body>
+</html>
